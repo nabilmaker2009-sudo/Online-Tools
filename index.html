@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEBULATOOLS – Convert Beyond Reality</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>">
+    <meta name="theme-color" content="#0a0e17">
+</head>
+<body>
+    <!-- Global State Manager -->
+    <div id="state-manager" data-state="home"></div>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="#home-section" class="logo-link" data-section="home">
+                    <span class="logo-icon">🪐</span>
+                    <span class="logo-text">NEBULATOOLS</span>
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#home-section" class="nav-link active" data-section="home">Home</a></li>
+                    <li class="nav-item nav-tools">
+                        <a href="#tools-section" class="nav-link" data-section="tools">Tools <i class="fas fa-chevron-down dropdown-icon"></i></a>
+                        <div class="tools-dropdown">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-category">
+                                    <h3><i class="fas fa-file-pdf"></i> PDF Tools</h3>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="pdf-to-jpg">PDF to JPG</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="jpg-to-pdf">JPG to PDF</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="pdf-to-word">PDF to Word</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="word-to-pdf">Word to PDF</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="merge-pdf">Merge PDF</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="split-pdf">Split PDF</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="compress-pdf">Compress PDF</a>
+                                </div>
+                                <div class="dropdown-category">
+                                    <h3><i class="fas fa-file-image"></i> Image Tools</h3>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="image-converter">Image Converter</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="image-resize">Resize Image</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="image-compress">Compress Image</a>
+                                </div>
+                                <div class="dropdown-category">
+                                    <h3><i class="fas fa-file-video"></i> Video Tools</h3>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="video-converter">Video Converter</a>
+                                    <a href="#workspace-section" class="dropdown-item" data-tool="video-to-audio">Video to Audio</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="#about-section" class="nav-link" data-section="about">About</a></li>
+                    <li class="nav-item"><a href="#contact-section" class="nav-link" data-section="contact">Contact Us</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" id="desktop-login-btn">Login</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Menu -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobile-nav">
+            <div class="mobile-nav-header">
+                <div class="logo">
+                    <span class="logo-icon">🪐</span>
+                    <span class="logo-text">NEBULATOOLS</span>
+                </div>
+                <button class="mobile-close-btn" id="mobile-close-btn" aria-label="Close menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-nav-content">
+                <ul class="mobile-nav-list">
+                    <li><a href="#home-section" class="mobile-nav-link active" data-section="home">Home</a></li>
+                    <li><a href="#tools-section" class="mobile-nav-link" data-section="tools">Tools</a></li>
+                    <li><a href="#about-section" class="mobile-nav-link" data-section="about">About</a></li>
+                    <li><a href="#contact-section" class="mobile-nav-link" data-section="contact">Contact Us</a></li>
+                    <li><a href="#" class="mobile-nav-link" id="mobile-login-btn">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section class="section home-section active" id="home-section">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            <span class="title-line">Convert</span>
+                            <span class="title-line">Beyond <span class="title-accent">Reality</span></span>
+                        </h1>
+                        <p class="hero-subtitle">A futuristic platform for transforming your digital files with zero-gravity precision and cosmic speed.</p>
+                        <div class="hero-actions">
+                            <button class="btn-primary btn-glow" id="explore-tools-btn" data-section="tools">
+                                <span>Explore Tools</span>
+                                <i class="fas fa-rocket"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <button class="floating-element floating-1" data-category="pdf">
+                            <div class="element-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div class="element-glow"></div>
+                            <div class="element-label">PDF Tools</div>
+                        </button>
+                        <button class="floating-element floating-2" data-category="image">
+                            <div class="element-icon"><i class="fas fa-file-image"></i></div>
+                            <div class="element-glow"></div>
+                            <div class="element-label">Image Tools</div>
+                        </button>
+                        <button class="floating-element floating-3" data-category="media">
+                            <div class="element-icon"><i class="fas fa-file-video"></i></div>
+                            <div class="element-glow"></div>
+                            <div class="element-label">Video Tools</div>
+                        </button>
+                        <button class="floating-element floating-4" data-category="document">
+                            <div class="element-icon"><i class="fas fa-file-word"></i></div>
+                            <div class="element-glow"></div>
+                            <div class="element-label">Document Tools</div>
+                        </button>
+                        <div class="center-orb">
+                            <div class="orb-inner"></div>
+                            <div class="orb-glow"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tools-preview">
+                    <h2 class="section-title">Cosmic Toolkit</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card" data-tool="pdf-to-jpg">
+                            <div class="card-icon"><i class="fas fa-file-pdf"></i></div>
+                            <h3 class="card-title">PDF to JPG</h3>
+                            <p class="card-desc">Convert PDF pages to JPG images</p>
+                            <div class="supported-formats">.pdf</div>
+                            <div class="card-glow"></div>
+                        </div>
+                        <div class="tool-card" data-tool="jpg-to-pdf">
+                            <div class="card-icon"><i class="fas fa-image"></i></div>
+                            <h3 class="card-title">JPG to PDF</h3>
+                            <p class="card-desc">Convert images to PDF documents</p>
+                            <div class="supported-formats">.jpg .jpeg .png</div>
+                            <div class="card-glow"></div>
+                        </div>
+                        <div class="tool-card" data-tool="merge-pdf">
+                            <div class="card-icon"><i class="fas fa-copy"></i></div>
+                            <h3 class="card-title">Merge PDF</h3>
+                            <p class="card-desc">Combine multiple PDFs into one</p>
+                            <div class="supported-formats">.pdf</div>
+                            <div class="card-glow"></div>
+                        </div>
+                        <div class="tool-card" data-tool="video-converter">
+                            <div class="card-icon"><i class="fas fa-video"></i></div>
+                            <h3 class="card-title">Video Converter</h3>
+                            <p class="card-desc">Convert videos to any format</p>
+                            <div class="supported-formats">.mp4 .avi .mov .mkv</div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+                    <div class="view-all-tools">
+                        <a href="#tools-section" class="view-all-link" data-section="tools">
+                            <span>View All Tools</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section class="section tools-section" id="tools-section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="back-btn" id="tools-back-btn" data-section="home">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Home</span>
+                    </button>
+                    <h2 class="section-title">All Tools</h2>
+                </div>
+
+                <div class="tools-categories">
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="all">All Tools</button>
+                        <button class="category-tab" data-category="pdf">PDF Tools</button>
+                        <button class="category-tab" data-category="image">Image Tools</button>
+                        <button class="category-tab" data-category="media">Video Tools</button>
+                        <button class="category-tab" data-category="document">Document Tools</button>
+                    </div>
+
+                    <div class="all-tools-grid">
+                        <!-- Tools will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool Workspace -->
+        <section class="section workspace-section" id="workspace-section">
+            <div class="container">
+                <div class="workspace-header">
+                    <button class="back-btn" id="workspace-back-btn" data-section="tools">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Tools</span>
+                    </button>
+                    <h2 class="workspace-title" id="workspace-title">Tool Workspace</h2>
+                </div>
+
+                <div class="workspace-content">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3 class="upload-title">Drop your file here</h3>
+                        <p class="upload-subtitle">or click to browse</p>
+                        <input type="file" id="file-input" class="file-input" accept="">
+                        <div class="upload-requirements" id="upload-requirements">
+                            <p><i class="fas fa-info-circle"></i> Max file size: 100MB</p>
+                        </div>
+                    </div>
+
+                    <div class="file-preview" id="file-preview">
+                        <!-- File preview will be shown here -->
+                    </div>
+
+                    <div class="conversion-options">
+                        <h3 class="options-title">Conversion Options</h3>
+                        <div class="options-container">
+                            <!-- Options will be dynamically populated -->
+                        </div>
+                    </div>
+
+                    <div class="workspace-actions-bottom">
+                        <button class="btn-primary btn-convert" id="convert-btn" disabled>
+                            <span>Convert Now</span>
+                            <i class="fas fa-bolt"></i>
+                        </button>
+                        <button class="btn-secondary" id="clear-btn">
+                            <span>Clear Files</span>
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <div class="conversion-result" id="conversion-result">
+                        <!-- Result will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about-section" id="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="back-btn" id="about-back-btn" data-section="home">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Home</span>
+                    </button>
+                    <h2 class="section-title">About NEBULATOOLS</h2>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-hero">
+                        <div class="about-text">
+                            <h3>Our Mission</h3>
+                            <p>To revolutionize digital file conversion with cutting-edge technology and an out-of-this-world user experience. We're committed to providing fast, secure, and intuitive tools that work seamlessly across all devices.</p>
+                            
+                            <h3>Why Choose NEBULATOOLS?</h3>
+                            <div class="features-grid">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h4>Secure Processing</h4>
+                                    <p>Your files are processed with end-to-end encryption and automatically deleted after conversion.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <h4>Lightning Fast</h4>
+                                    <p>Experience cosmic-speed conversions powered by our advanced processing algorithms.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-infinity"></i>
+                                    </div>
+                                    <h4>No Limits</h4>
+                                    <p>Convert as many files as you need with no watermarks or sign-up required for basic tools.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    <h4>Accessible Everywhere</h4>
+                                    <p>Our platform works perfectly on desktop, tablet, and mobile devices with full feature parity.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact-section" id="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="back-btn" id="contact-back-btn" data-section="home">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Home</span>
+                    </button>
+                    <h2 class="section-title">Contact Us</h2>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3 class="contact-info-title">Get in Touch</h3>
+                        <p class="contact-info-text">Have questions or feedback? We're here to help you with any inquiries about our cosmic tools.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="method-details">
+                                    <h4>Email</h4>
+                                    <p>support@nebulatools.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <div class="method-details">
+                                    <h4>Support</h4>
+                                    <p>Available 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Your Name *</label>
+                                <input type="text" id="contact-name" required>
+                                <div class="error-message" id="name-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-email">Email Address *</label>
+                                <input type="email" id="contact-email" required>
+                                <div class="error-message" id="email-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-message">Your Message *</label>
+                                <textarea id="contact-message" rows="5" required></textarea>
+                                <div class="error-message" id="message-error"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary btn-submit">
+                                <span>Send Message</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        
+                        <div class="form-success" id="form-success">
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>Message Sent!</h3>
+                            <p>We'll get back to you within 24 hours.</p>
+                            <button class="btn-secondary" id="send-another-btn">Send Another Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">🪐</span>
+                        <span class="logo-text">NEBULATOOLS</span>
+                    </div>
+                    <p class="footer-tagline">Convert Beyond Reality. Experience the future of file conversion.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3 class="link-group-title">About</h3>
+                        <a href="#about-section" class="footer-link" data-section="about">About Us</a>
+                        <a href="#contact-section" class="footer-link" data-section="contact">Contact</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h3 class="link-group-title">Legal</h3>
+                        <a href="#" class="footer-link legal-link" data-type="privacy">Privacy Policy</a>
+                        <a href="#" class="footer-link legal-link" data-type="terms">Terms & Conditions</a>
+                        <a href="#" class="footer-link legal-link" data-type="cookies">Cookie Policy</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h3 class="link-group-title">Support</h3>
+                        <a href="#contact-section" class="footer-link" data-section="contact">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2024 NEBULATOOLS. All rights reserved. Convert Beyond Reality.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-overlay" id="login-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Login to NEBULATOOLS</h2>
+                <button class="modal-close" id="login-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required>
+                        <div class="error-message" id="login-email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="login-password" required>
+                            <button type="button" class="password-toggle" id="login-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="login-password-error"></div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember-me">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">Remember me</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-modal-submit">
+                        <span>Login</span>
+                        <i class="fas fa-sign-in-alt"></i>
+                    </button>
+                </form>
+                
+                <div class="modal-divider">
+                    <span>Or continue with</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="btn-social" type="button">
+                        <i class="fab fa-google"></i>
+                        <span>Google</span>
+                    </button>
+                    <button class="btn-social" type="button">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </button>
+                </div>
+                
+                <div class="modal-footer">
+                    <p>Don't have an account? <a href="#" id="signup-link">Sign up here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-overlay" id="signup-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Join NEBULATOOLS</h2>
+                <button class="modal-close" id="signup-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                        <div class="error-message" id="signup-name-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required>
+                        <div class="error-message" id="signup-email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signup-password" required>
+                            <button type="button" class="password-toggle" id="signup-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="signup-password-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm-password">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signup-confirm-password" required>
+                            <button type="button" class="password-toggle" id="signup-confirm-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="signup-confirm-error"></div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="terms-agreement" required>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">I agree to the <a href="#" class="legal-link" data-type="terms">Terms & Conditions</a> and <a href="#" class="legal-link" data-type="privacy">Privacy Policy</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-modal-submit">
+                        <span>Create Account</span>
+                        <i class="fas fa-user-plus"></i>
+                    </button>
+                </form>
+                
+                <div class="modal-divider">
+                    <span>Or sign up with</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="btn-social" type="button">
+                        <i class="fab fa-google"></i>
+                        <span>Google</span>
+                    </button>
+                    <button class="btn-social" type="button">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </button>
+                </div>
+                
+                <div class="modal-footer">
+                    <p>Already have an account? <a href="#" id="login-modal-link">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Pages Modal -->
+    <div class="modal" id="legal-modal">
+        <div class="modal-overlay" id="legal-overlay"></div>
+        <div class="modal-container legal-container">
+            <div class="modal-header">
+                <h2 class="modal-title" id="legal-title">Privacy Policy</h2>
+                <button class="modal-close" id="legal-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body legal-body">
+                <div class="legal-tabs">
+                    <button class="legal-tab active" data-legal="privacy">Privacy Policy</button>
+                    <button class="legal-tab" data-legal="terms">Terms & Conditions</button>
+                    <button class="legal-tab" data-legal="cookies">Cookie Policy</button>
+                </div>
+                
+                <div class="legal-content active" id="privacy-content">
+                    <h3>Privacy Policy</h3>
+                    <p><strong>Last updated:</strong> March 15, 2024</p>
+                    
+                    <h4>1. Information We Collect</h4>
+                    <p>We collect information you provide directly to us when you use NEBULATOOLS. This includes files you upload for conversion (processed immediately and deleted within 1 hour) and account information if you create an account.</p>
+                    
+                    <h4>2. How We Use Your Information</h4>
+                    <p>We use the collected information to process your file conversions, improve our services, and communicate with you about updates.</p>
+                    
+                    <h4>3. File Security</h4>
+                    <p>All file conversions happen in real-time with end-to-end encryption. Uploaded files are automatically deleted after processing.</p>
+                    
+                    <h4>4. Your Rights</h4>
+                    <p>You have the right to access, correct, or delete your personal information.</p>
+                </div>
+                
+                <div class="legal-content" id="terms-content">
+                    <h3>Terms & Conditions</h3>
+                    <p><strong>Last updated:</strong> March 15, 2024</p>
+                    
+                    <h4>1. Acceptance of Terms</h4>
+                    <p>By using NEBULATOOLS, you agree to these Terms & Conditions.</p>
+                    
+                    <h4>2. Service Description</h4>
+                    <p>NEBULATOOLS provides online file conversion tools with 99.9% uptime guarantee.</p>
+                    
+                    <h4>3. User Responsibilities</h4>
+                    <p>You agree not to upload illegal, harmful, or copyrighted content without permission.</p>
+                    
+                    <h4>4. Limitation of Liability</h4>
+                    <p>NEBULATOOLS is not liable for data loss or damages resulting from service use.</p>
+                </div>
+                
+                <div class="legal-content" id="cookies-content">
+                    <h3>Cookie Policy</h3>
+                    <p><strong>Last updated:</strong> March 15, 2024</p>
+                    
+                    <h4>1. What Are Cookies</h4>
+                    <p>Cookies are small text files stored on your device when you visit websites.</p>
+                    
+                    <h4>2. How We Use Cookies</h4>
+                    <p>We use cookies to remember your preferences, maintain login sessions, and improve user experience.</p>
+                    
+                    <h4>3. Types of Cookies</h4>
+                    <ul>
+                        <li><strong>Essential:</strong> Required for basic functionality</li>
+                        <li><strong>Preference:</strong> Remember your settings</li>
+                        <li><strong>Analytics:</strong> Help us improve the service</li>
+                    </ul>
+                    
+                    <h4>4. Managing Cookies</h4>
+                    <p>You can control cookies through your browser settings.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-orb">
+                <div class="orb-ring"></div>
+                <div class="orb-ring"></div>
+                <div class="orb-ring"></div>
+            </div>
+            <p class="loading-text">Processing...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
